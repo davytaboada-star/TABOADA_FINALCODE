@@ -1,0 +1,152 @@
+/* SPORTS PH - SHARED SUBPAGE DESIGN */
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:Arial, Helvetica, sans-serif; background:#fff; color:#181818; }
+a { color:inherit; text-decoration:none; }
+img { max-width:100%; }
+
+/* Shared header */
+.header, .site-header { width:100%; background:#fff; color:#181818; border-bottom:1px solid #ddd; }
+.top-header { max-width:1250px; margin:0 auto; padding:24px 4%; }
+.brand h1, .brand { font-size:36px; font-weight:900; letter-spacing:-1.5px; }
+.brand span, .brand h1 span { color:#c92836; }
+.brand p, .tagline { color:#777; font-size:10px; letter-spacing:3px; margin-top:5px; }
+.navbar { display:flex; justify-content:center; gap:35px; flex-wrap:wrap; padding:15px 20px; border-top:1px solid #eee; border-bottom:1px solid #ddd; }
+.navbar a, .menu a { color:#222; font-size:12px; font-weight:bold; letter-spacing:1px; }
+.navbar a:hover, .navbar a.active, .menu a:hover { color:#c92836; }
+.back-home, .back-link { display:inline-block; margin:12px 0; color:#c92836; font-size:13px; font-weight:bold; }
+
+/* Main page width and headings */
+main, .container, .boxing-page { width:92%; max-width:1200px; margin:35px auto 50px; }
+.section-header { display:flex; align-items:center; gap:10px; margin-bottom:20px; padding-bottom:12px; border-bottom:1px solid #ddd; }
+.section-header h2, .section-heading { font-size:22px; font-weight:800; }
+.section-header h2 span { color:#c92836; }
+.page-kicker { color:#c92836; text-align:center; font-size:11px; font-weight:bold; letter-spacing:3px; }
+.page-title { text-align:center; font-size:30px; margin:8px 0; }
+.intro { max-width:780px; margin:0 auto 25px; color:#666; text-align:center; font-size:14px; line-height:1.6; }
+
+/* Sports selection pages */
+.league-links, .leagues { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; max-width:1000px; margin:25px auto; }
+.league-link, .league-card { display:block; position:relative; overflow:hidden; border:1px solid #e5e5e5; border-radius:9px; background:#fff; color:#222; text-align:center; }
+.league-link img { width:100%; height:250px; object-fit:contain; display:block; padding:12px; background:#f5f5f5; }
+.league-link span { display:block; padding:15px; font-size:17px; font-weight:bold; }
+.league-link:hover, .league-card:hover { border-color:#c92836; box-shadow:0 6px 18px rgba(0,0,0,.10); }
+.league-item { min-width:0; }
+.league-card { height:330px; color:white; text-align:left; }
+.league-card img { width:100%; height:100%; object-fit:cover; display:block; }
+.overlay { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:18px; color:#fff; background:linear-gradient(transparent,rgba(0,0,0,.88)); }
+.overlay h3 { font-size:21px; line-height:1.25; margin:8px 0; }
+.overlay p { font-size:12px; line-height:1.5; color:#eee; }
+.badge, .tag { display:inline-block; width:fit-content; padding:4px 8px; background:#c92836; color:#fff; font-size:10px; font-weight:bold; letter-spacing:.5px; }
+.explore-button { display:block; width:fit-content; margin:12px auto 0; padding:11px 18px; background:#c92836; color:white; font-size:11px; font-weight:bold; }
+.national-button { background:#20549b; }
+.international-button { background:#c92836; }
+
+/* News image cards */
+.news-bento { display:grid; grid-template-columns:1.15fr 1fr; gap:14px; margin-bottom:15px; }
+.right-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,198px); gap:14px; }
+.news-card { position:relative; display:block; min-width:0; height:198px; overflow:hidden; border-radius:7px; background:#222; color:#fff; }
+.news-card img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .3s ease; }
+.news-card:hover img { transform:scale(1.04); }
+.featured-main { height:410px; }
+.sub-card { height:198px; }
+.news-card .overlay { padding:14px; }
+.featured-main .overlay { padding:20px; }
+.featured-main h3 { font-size:22px; line-height:1.25; }
+.sub-card h3 { font-size:14px; line-height:1.3; }
+.photo-credit { position:absolute; top:8px; right:9px; z-index:2; padding:3px 6px; background:rgba(0,0,0,.5); color:#fff; font-size:9px; }
+.date { color:#ddd; font-size:10px; margin-top:6px; }
+.news-pba { display:grid; grid-template-columns:1fr; gap:14px; }
+
+/* Volleyball news pages */
+.feature { position:relative; display:block; height:360px; overflow:hidden; border-radius:7px; background:#222; color:white; cursor:pointer; }
+.feature img { width:100%; height:100%; object-fit:cover; display:block; }
+.feature:after { content:""; position:absolute; inset:20% 0 0; background:linear-gradient(transparent,rgba(0,0,0,.88)); }
+.feature-copy { position:absolute; z-index:1; left:18px; right:18px; bottom:17px; }
+.feature h2 { font-size:25px; line-height:1.2; margin:8px 0; }
+.feature p { color:#eee; font-size:12px; line-height:1.5; }
+.meta, .card-meta { color:#ddd; font-size:10px; margin-top:7px; }
+.section-heading { margin:28px 0 15px; border-left:5px solid #c92836; padding-left:12px; }
+.news-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.news-grid .news-card { height:220px; }
+.news-grid .news-card:after { content:""; position:absolute; inset:20% 0 0; background:linear-gradient(transparent,rgba(0,0,0,.88)); }
+.card-copy { position:absolute; z-index:1; left:13px; right:13px; bottom:12px; }
+.card-copy h3 { color:white; font-size:15px; line-height:1.25; margin:7px 0 4px; }
+.card-copy p, .read-label { display:none; }
+.source-note { color:#777; font-size:11px; line-height:1.6; margin-top:20px; }
+
+/* Article popup */
+.modal { position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.72); opacity:0; visibility:hidden; transition:.2s; }
+.modal.open { opacity:1; visibility:visible; }
+.modal-panel { position:relative; width:min(650px,100%); max-height:90vh; overflow:auto; background:white; border-radius:7px; }
+.modal-panel img { width:100%; height:240px; object-fit:cover; display:block; }
+.modal-body { padding:22px; }
+.modal-body h2 { margin:10px 0; font-size:22px; }
+.modal-body p { color:#555; font-size:14px; line-height:1.65; }
+.modal-actions { display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+.modal-actions a, .close-modal { border:0; padding:11px 15px; font-size:12px; font-weight:bold; cursor:pointer; }
+.modal-actions a { background:#c92836; color:white; }
+.close-modal { background:#eee; color:#222; }
+
+/* Boxing player information */
+.boxing-heading { text-align:center; margin-bottom:30px; }
+.boxing-heading h1 { font-size:30px; margin-bottom:10px; }
+.boxing-heading p, .team-description { color:#666; font-size:14px; line-height:1.6; }
+.boxing-page > h2 { margin:28px 0 15px; padding-left:12px; border-left:5px solid #c92836; font-size:22px; }
+.team-section { margin:25px 0 35px; }
+.team-section > h2 { margin-bottom:10px; font-size:19px; }
+.team-description { margin-bottom:15px; }
+.player-container { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; margin-top:15px; }
+.player-card { padding:18px; border:1px solid #e5e5e5; border-radius:7px; background:#fff; }
+.player-card h3 { margin-bottom:12px; color:#c92836; font-size:17px; }
+.player-card p { margin:7px 0; color:#555; font-size:12px; line-height:1.5; }
+
+/* Basketball landing page - elements without inline styles */
+body.football-page > header { padding:25px 4%; text-align:center; border-bottom:1px solid #ddd; }
+body.football-page > header h1 { font-size:34px; font-weight:900; }
+body.football-page > header p { margin-top:7px; color:#777; font-size:11px; letter-spacing:2px; }
+body.football-page > .menu { text-align:center; padding:13px; border-bottom:1px solid #ddd; }
+body.football-page .league-links { margin-top:35px; }
+body.basketball-page > header { padding:25px 4%; border-bottom:1px solid #ddd; border-top:4px solid #c92836; }
+body.basketball-page > header h1 { font-size:35px; font-weight:900; }
+body.basketball-page > header p { color:#777; font-size:11px; letter-spacing:2px; margin-top:8px; }
+body.basketball-page > header a { display:inline-block; margin-top:12px; color:#c92836; font-size:13px; font-weight:bold; }
+body.basketball-page main > div:first-child { text-align:center; margin-bottom:35px; }
+body.basketball-page main > div:first-child > p:first-child { color:#c92836; font-size:12px; font-weight:bold; letter-spacing:2px; }
+body.basketball-page main > div:first-child h2 { font-size:30px; margin:10px 0; }
+body.basketball-page main > div:first-child p:last-child { color:#666; font-size:14px; line-height:1.6; }
+body.basketball-page main > div:nth-of-type(2) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:25px; }
+body.basketball-page main > div:nth-of-type(2) > a { display:block; overflow:hidden; border:1px solid #ddd; border-radius:9px; background:white; color:#222; text-align:center; }
+body.basketball-page main > div:nth-of-type(2) > a > div:first-child { height:250px; padding:10px; background:#f1f1f1; }
+body.basketball-page main > div:nth-of-type(2) img { width:100%; height:100%; object-fit:contain; }
+body.basketball-page main > div:nth-of-type(2) > a > div:last-child { padding:22px; }
+body.basketball-page main > div:nth-of-type(2) h2 { font-size:21px; margin:5px 0 12px; }
+body.basketball-page main > div:nth-of-type(2) p { color:#666; font-size:13px; line-height:1.6; }
+body.basketball-page main > div:nth-of-type(2) span { display:inline-block; margin-top:12px; padding:11px 20px; background:#c92836; color:white; font-size:12px; font-weight:bold; }
+
+/* Footer */
+footer, .footer { margin-top:35px; padding:30px 15px; background:#181818; color:white; text-align:center; }
+footer h2, .footer h2 { font-size:22px; margin-bottom:8px; }
+footer p, .footer p { margin-top:7px; color:#bbb; font-size:11px; }
+
+@media (max-width:850px) {
+ .news-bento { grid-template-columns:1fr; }
+ .featured-main { height:340px; }
+ .right-grid { grid-template-rows:repeat(2,180px); }
+ .player-container { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:600px) {
+ .top-header { padding:20px 15px; }
+ .brand h1, .brand { font-size:28px; }
+ .navbar { gap:16px; }
+ main, .container, .boxing-page { width:94%; margin:25px auto 35px; }
+ .league-links, .leagues, body.basketball-page main > div:nth-of-type(2) { grid-template-columns:1fr; }
+ .league-card { height:270px; }
+ .right-grid { grid-template-columns:1fr; grid-template-rows:none; }
+ .sub-card { height:205px; }
+ .news-grid { grid-template-columns:1fr; }
+ .feature { height:300px; }
+ .feature h2 { font-size:20px; }
+ .player-container { grid-template-columns:1fr; }
+ body.basketball-page main > div:nth-of-type(2) > a > div:first-child { height:220px; }
+}

@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SPORTS PH | Philippine Sports Journal</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #ffffff;
+            color: #222222;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* HEADER */
+
+        .header {
+            width: 100%;
+            background-color: white;
+            border-top: 4px solid #222;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .top-header {
+            max-width: 1200px;
+            margin: auto;
+            padding: 18px 25px;
+        }
+
+        .brand h1 {
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: -2px;
+        }
+
+        .brand span {
+            color: #c92732;
+        }
+
+        .brand p {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: #777777;
+            margin-top: 5px;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            border-top: 1px solid #eeeeee;
+            padding: 16px 25px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .navbar a {
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .navbar a.active {
+            color: #c92732;
+        }
+
+        /* MAIN CONTENT */
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* FEATURED NEWS */
+
+        .featured-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        .featured-main {
+            height: 450px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            background-color: #222222;
+        }
+
+        .featured-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .featured-main .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px;
+            color: white;
+            background: linear-gradient(
+                transparent,
+                rgba(0,0,0,0.9)
+            );
+        }
+
+        .category {
+            color: #d9ad55;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .featured-main h2 {
+            font-size: 34px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .author {
+            font-size: 13px;
+            color: #dddddd;
+        }
+
+        /* SIDE NEWS */
+
+        .side-news {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .side-card {
+            height: 215px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            background-color: #222222;
+        }
+
+        .side-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .side-card .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px;
+            color: white;
+            background: linear-gradient(
+                transparent,
+                rgba(0,0,0,0.9)
+            );
+        }
+
+        .side-card h3 {
+            font-size: 18px;
+            line-height: 1.3;
+        }
+
+        /* TRENDING NEWS */
+
+        .trending {
+            margin-top: 45px;
+        }
+
+        .section-title {
+            font-size: 21px;
+            margin-bottom: 25px;
+            border-left: 5px solid #c92732;
+            padding-left: 12px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .news-card {
+            overflow: hidden;
+            border-radius: 10px;
+            border: 1px solid #eeeeee;
+            background-color: white;
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .news-content {
+            padding: 18px;
+        }
+
+        .news-content h3 {
+            font-size: 19px;
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+
+        .news-content p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #666666;
+        }
+
+        .read-more {
+            display: inline-block;
+            color: #c92732;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* SPORTS DIRECTORY */
+
+        .sports {
+            margin-top: 60px;
+            padding: 35px;
+            background-color: #f5f5f5;
+        }
+
+        .sports-description {
+            color: #666666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .search-area {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .search-area input {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+        }
+
+        .search-area button {
+            padding: 12px 20px;
+            background-color: #c92732;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .sport-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .sport-card {
+            background-color: white;
+            border: 1px solid #dddddd;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .sport-card .logo {
+            font-size: 40px;
+        }
+
+        .sport-card h3 {
+            margin: 12px 0;
+            font-size: 17px;
+        }
+
+        .sport-card p {
+            font-size: 13px;
+            color: #777777;
+        }
+
+        /* ABOUT AUTHORS */
+
+        .about {
+            margin-top: 50px;
+            text-align: center;
+            padding: 35px;
+        }
+
+        .about h2 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .about-description {
+            max-width: 750px;
+            margin: auto;
+            color: #666666;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .author-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 900px;
+            margin: 35px auto 0;
+        }
+
+        .author-card {
+            background-color: #f5f5f5;
+            padding: 25px 15px;
+            border: 1px solid #dddddd;
+            border-radius: 10px;
+        }
+
+        .author-card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #c92732;
+            margin-bottom: 15px;
+        }
+
+        .author-card h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .author-card p {
+            font-size: 13px;
+            color: #777777;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #202020;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer h2 {
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            font-size: 12px;
+            color: #bbbbbb;
+            margin-top: 8px;
+        }
+
+        /* MOBILE DESIGN */
+
+        @media screen and (max-width: 768px) {
+
+            .featured-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-main {
+                height: 350px;
+            }
+
+            .featured-main h2 {
+                font-size: 25px;
+            }
+
+            .side-news {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sport-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .author-container {
+                grid-template-columns: 1fr;
+                max-width: 350px;
+            }
+
+            .navbar {
+                gap: 18px;
+                flex-wrap: wrap;
+            }
+
+            .brand h1 {
+                font-size: 30px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+
+            .side-news {
+                grid-template-columns: 1fr;
+            }
+
+            .sport-container {
+                grid-template-columns: 1fr;
+            }
+
+            .search-area {
+                flex-wrap: wrap;
+            }
+
+            .search-area input {
+                flex-basis: 100%;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="top-header">
+
+            <div class="brand">
+                <h1>SPORTS <span>PH</span></h1>
+                <p>THE PHILIPPINE SPORTS JOURNAL</p>
+            </div>
+
+        </div>
+
+        <nav class="navbar">
+
+            <a href="index.html" class="active">HOME</a>
+            <a href="#trending">LATEST NEWS</a>
+            <a href="#sports">SPORTS</a>
+            <a href="#about">ABOUT</a>
+
+        </nav>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- FEATURED NEWS -->
+
+        <section class="featured-layout">
+
+            <!-- MAIN FEATURED ARTICLE -->
+
+            <a href="https://www.abs-cbn.com/sports/basketball/2026/12/6/uaap-mongcopa-s-heroics-push-feu-past-nu-set-up-finals-clash-vs-up-2140"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="featured-main">
+
+                <img src="img/frontpage/featured1.webp"
+                     alt="Featured sports news">
+
+                <div class="overlay">
+
+                    <p class="category">FEATURED STORY</p>
+
+                    <h2>
+                        UAAP: Mongcopa’s heroics push FEU past NU, set up Finals clash vs. UP
+                    </h2>
+
+                    <p class="author">
+                        SPORTS PH | Philippine Sports Journal
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- TWO SIDE ARTICLES -->
+
+            <div class="side-news">
+
+                <a href="https://www.abs-cbn.com/sports/basketball/2026/12/6/pba-tnt-locks-down-ginebra-in-4th-en-route-to-2-0-semis-lead-2249"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="side-card">
+
+                    <img src="img/frontpage/featured2.webp"
+                         alt="Basketball news">
+
+                    <div class="overlay">
+                        <h3>PBA: Player of the Week Jayson Castro stars as TNT nears Finals berth</h3>
+                    </div>
+
+                </a>
+
+
+                <a href="https://www.abs-cbn.com/sports/athletics/2026/12/6/philippine-athletes-shine-in-international-competitions"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="side-card">
+
+                    <img src="img/frontpage/featured3.webp"
+                         alt="Filipino athletes">
+
+                    <div class="overlay">
+                        <h3>NCAA: Ex-Red Lion Janti Miller confident San Beda can still turn Finals around</h3>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRENDING ARTICLES -->
+
+        <section class="trending" id="trending">
+
+            <h2 class="section-title">Trending Articles</h2>
+
+            <div class="news-grid">
+
+                <!-- ARTICLE 1 -->
+
+                <a href="https://www.pba.ph/news/player-of-the-week-jayson-castro"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="news-card">
+
+                    <img src="img/frontpage/news1.webp"
+                         alt="Player of the Week: Jayson Castro">
+
+                    <div class="news-content">
+
+                        <p class="category">BASKETBALL</p>
+
+                        <h3>Player of the Week: Jayson Castro</h3>
+
+                        <p>
+                            Read the latest updates, games, and achievements
+                            in Philippine basketball.
+                        </p>
+
+                        <span class="read-more">READ FULL STORY →</span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- ARTICLE 2 -->
+
+                <a href="https://sports.inquirer.net/709611/cool-smashers-extend-dynastic-pvl-reign-by-sweeping-foxies"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="news-card">
+
+                    <img src="img/frontpage/news2.webp"
+                         alt="Creamline Cool Smashers extend dynastic PVL reign by sweeping Foxies">
+
+                    <div class="news-content">
+
+                        <p class="category">VOLLEYBALL</p>
+
+                        <h3>Creamline Cool Smashers extend dynastic PVL reign by sweeping Foxies</h3>
+
+                        <p>
+                            Discover the latest volleyball competitions
+                            and stories about Filipino players.
+                        </p>
+
+                        <span class="read-more">READ FULL STORY →</span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- ARTICLE 3 -->
+
+                <a href="https://www.sunstar.com.ph/network/sumabong-falls-to-kitano-in-rematch"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="news-card">
+
+                    <img src="img/frontpage/news3.webp"
+                         alt="Sumabong falls to Kitano in rematch">
+
+                    <div class="news-content">
+
+                        <p class="category">BOXING</p>
+
+                        <h3>Sumabong falls to Kitano in rematch</h3>
+
+                        <p>
+                            Explore the achievements and upcoming
+                            competitions of Filipino boxers.
+                        </p>
+
+                        <span class="read-more">READ FULL STORY →</span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- ARTICLE 4 -->
+
+                <a href="https://pff.org.ph/torcaso-eyes-disciplined-execution-as-filipinas-face-physical-match-with-new-zealand/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="news-card">
+
+                    <img src="img/frontpage/news4.webp"
+                         alt="Torcaso eyes disciplined execution as Filipinas face physical match with New Zealand">
+
+                    <div class="news-content">
+
+                        <p class="category">FOOTBALL</p>
+
+                        <h3>Torcaso eyes disciplined execution as Filipinas face physical match with New Zealand</h3>
+
+                        <p>
+                            Stay informed about Philippine football
+                            teams and international competitions.
+                        </p>
+
+                        <span class="read-more">READ FULL STORY →</span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- ARTICLE 5 -->
+
+                <a href="https://www.philstar.com/business/2026/12/09/2575468/filinvest-pff-develop-football-facility-iloilo"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="news-card">
+
+                    <img src="img/frontpage/news5.webp"
+                         alt="Filinvest, PFF to develop football facility in Iloilo">
+
+                    <div class="news-content">
+
+                        <p class="category">FOOTBALL</p>
+
+                        <h3>Filinvest, PFF to develop football facility in Iloilo</h3>
+
+                        <p>
+                            Read about Filipino football teams,
+                            tournaments, and gaming achievements.
+                        </p>
+
+                        <span class="read-more">READ FULL STORY →</span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- ARTICLE 6 -->
+
+                <a href="https://sports.inquirer.net/710398/new-baseball-field-makes-debut-president-marcos-throws-first-pitch"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="news-card">
+
+                    <img src="img/frontpage/news6.webp"
+                         alt="New Rizal baseball field makes debut; Marcos throws first pitch">
+
+                    <div class="news-content">
+
+                        <p class="category">BASEBALL</p>
+
+                        <h3>New Rizal baseball field makes debut; Marcos throws first pitch</h3>
+
+                        <p>
+                            Discover the latest in Philippine baseball,
+                            including team news and player highlights.
+                        </p>
+
+                        <span class="read-more">READ FULL STORY →</span>
+
+                    </div>
+
+                </a>
+
+                <a href="https://sports.inquirer.net/710397/bombers-blow-out-red-lions-take-game-1-of-title-series"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="news-card">
+
+                    <img src="img/frontpage/news7.webp"
+                         alt="Bombers blow out Red Lions, take Game 1 of title series">
+
+                    <div class="news-content">
+
+                        <p class="category">BASKETBALL</p>
+
+                        <h3>Bombers blow out Red Lions, take Game 1 of title series</h3>
+
+                        <p>
+                            Discover the latest in Philippine basketball,
+                            including team news and player highlights.
+                        </p>
+
+                        <span class="read-more">READ FULL STORY →</span>
+
+                    </div>
+
+                </a>
+
+                <a href="https://www.abs-cbn.com/sports"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="news-card">
+
+                    <img src="img/frontpage/news8.webp"
+                         alt="Alex Eala makes triumphant homecoming, beats Tjen in front of over 30k fans">
+
+                    <div class="news-content">
+
+                        <p class="category">TENNIS</p>
+
+                        <h3>Alex Eala makes triumphant homecoming, beats Tjen in front of over 30k fans</h3>
+
+                        <p>
+                            Discover the latest in Philippine tennis,
+                            including team news and player highlights.
+                        </p>
+
+                        <span class="read-more">READ FULL STORY →</span>
+
+                    </div>
+
+                </a>
+
+                <a href="https://www.abs-cbn.com/sports/volleyball/2026/12/8/uaap-ust-fends-off-feu-diliman-one-win-away-from-boys-volleyball-crown-1650"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="news-card">
+
+                    <img src="img/frontpage/news9.webp"
+                         alt="UAAP: UST fends off FEU-Diliman, one win away from boys' volleyball crown">
+
+                    <div class="news-content">
+
+                        <p class="category">VOLLEYBALL</p>
+
+                        <h3>UAAP: UST fends off FEU-Diliman, one win away from boys' volleyball crown</h3>
+
+                        <p>
+                            Discover the latest in Philippine volleyball,
+                            including team news and player highlights.
+                        </p>
+
+                        <span class="read-more">READ FULL STORY →</span>
+
+                    </div>
+
+                </a>
+
+                <a href="https://www.abs-cbn.com/sports/volleyball/2026/12/8/uaap-nuns-girls-complete-perfect-season-clinch-third-straight-volleyball-title-1945"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="news-card">
+
+                    <img src="img/frontpage/news10.webp"
+                         alt="UAAP: NUNS girls complete perfect season, clinch third straight volleyball title">
+
+                    <div class="news-content">
+
+                        <p class="category">VOLLEYBALL</p>
+
+                        <h3>UAAP: NUNS girls complete perfect season, clinch third straight volleyball title</h3>
+
+                        <p>
+                            Discover the latest in Philippine volleyball,
+                            including team news and player highlights.
+                        </p>
+
+                        <span class="read-more">READ FULL STORY →</span>
+
+                    </div>
+
+                </a>
+
+                <a href="https://www.abs-cbn.com/sports/basketball/2026/12/8/uaap-on-to-the-next-says-racela-after-parting-ways-with-adamson-1526"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="news-card">
+
+                    <img src="img/frontpage/news11.webp"
+                         alt="UAAP: ‘On to the next,’ says Racela after parting ways with Adamson">
+
+                    <div class="news-content">
+
+                        <p class="category">BASKETBALL</p>
+
+                        <h3>UAAP: ‘On to the next,’ says Racela after parting ways with Adamson</h3>
+
+                        <p>
+                            Discover the latest in Philippine basketball,
+                            including team news and player highlights.
+                        </p>
+
+                        <span class="read-more">READ FULL STORY →</span>
+
+                    </div>
+
+                </a>
+
+                <a href="https://www.abs-cbn.com/sports/basketball/2026/12/8/ncaa-while-unfazed-escueta-urges-red-lions-to-claw-harder-on-defense-to-survive-1435"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="news-card">
+
+                    <img src="img/frontpage/news12.webp"
+                         alt="NCAA: While unfazed, Escueta urges Red Lions to claw harder on defense to survive">
+
+                    <div class="news-content">
+
+                        <p class="category">BASKETBALL</p>
+
+                        <h3>NCAA: While unfazed, Escueta urges Red Lions to claw harder on defense to survive</h3>
+
+                        <p>
+                            Discover the latest in Philippine basketball,
+                            including team news and player highlights.
+                        </p>
+
+                        <span class="read-more">READ FULL STORY →</span>
+
+                    </div>
+
+                </a>
+
+                <a href="https://www.abs-cbn.com/sports/othersports/2026/12/8/alex-eala-on-drawing-record-crowd-capping-2026-at-home-something-i-ll-never-forget-2001"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="news-card">
+
+                    <img src="img/frontpage/news13.webp"
+                         alt="Alex Eala on drawing record 31K crowd, capping impressive 2026 at home: ‘Something I’ll never forget’">
+
+                    <div class="news-content">
+
+                        <p class="category">TENNIS</p>
+
+                        <h3>Alex Eala on drawing record 31K crowd, capping impressive 2026 at home: ‘Something I’ll never forget’</h3>
+
+                        <p>
+                            Discover the latest in Philippine tennis,
+                            including team news and player highlights.
+                        </p>
+
+                        <span class="read-more">READ FULL STORY →</span>
+
+                    </div>
+
+                </a>
+
+                <a href="https://tiebreakertimes.com.ph/tbt/carl-jammes-martin-defies-the-odds-rewards-filipino-supporters/390030"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="news-card">
+
+                    <img src="img/frontpage/news14.jpg"
+                         alt="Carl Jammes Martin defies the odds, rewards Filipino supporters">
+
+                    <div class="news-content">
+
+                        <p class="category">BOXING</p>
+
+                        <h3>Carl Jammes Martin defies the odds, rewards Filipino supporters</h3>
+
+                        <p>
+                            Discover the latest in Philippine boxing,
+                            including team news and player highlights.
+                        </p>
+
+                        <span class="read-more">READ FULL STORY →</span>
+
+                    </div>
+
+                </a>
+
+                <a href="https://tiebreakertimes.com.ph/tbt/rookie-inigo-castro-guards-la-salles-championship-dreams/392290"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="news-card">
+
+                    <img src="img/frontpage/news15.webp"
+                         alt="La Salle returns to UAAP men’s football final after eight-year wait, sets up title clash with UP">
+
+                    <div class="news-content">
+
+                        <p class="category">FOOTBALL</p>
+
+                        <h3>La Salle returns to UAAP men’s football final after eight-year wait, sets up title clash with UP</h3>
+
+                        <p>
+                            Discover the latest in Philippine football,
+                            including team news and player highlights.
+                        </p>
+
+                        <span class="read-more">READ FULL STORY →</span>
+
+                    </div>
+
+                </a>
+                
+                <a href="https://www.msn.com/en-ph/news/other/house-bills-seeks-to-grant-ph-citizenship-to-3-football-players/ar-AA2iif5V?ocid=BingNewsSerp"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="news-card">
+
+                    <img src="img/frontpage/news16.webp"
+                         alt="House bills seeks to grant PH citizenship to 3 football players">
+
+                    <div class="news-content">
+
+                        <p class="category">FOOTBALL</p>
+
+                        <h3>House bills seeks to grant PH citizenship to 3 football players</h3>
+
+                        <p>
+                            Discover the latest in Philippine football,
+                            including team news and player highlights.
+                        </p>
+
+                        <span class="read-more">READ FULL STORY →</span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- SPORTS DIRECTORY -->
+
+        <section class="sports" id="sports">
+
+            <h2 class="section-title">Sports Directory</h2>
+
+            <p class="sports-description">
+                Explore the different sports played in the Philippines.
+                Click a sport to discover its teams, athletes, and achievements.
+            </p>
+
+            <div class="search-area">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search a sport..."
+                    onkeyup="searchSport()"
+                >
+
+                <button onclick="searchSport()">SEARCH</button>
+
+                <button onclick="showAll()">SHOW ALL</button>
+
+            </div>
+
+            <p id="message"></p>
+
+            <div class="sport-container">
+
+                <a href="basketball.html" class="sport-card">
+
+                    <span class="logo">🏀</span>
+
+                    <h3>BASKETBALL</h3>
+
+                    <p>Basketball news and stories.</p>
+
+                </a>
+
+
+                <a href="volleyball.html" class="sport-card">
+
+                    <span class="logo">🏐</span>
+
+                    <h3>VOLLEYBALL</h3>
+
+                    <p>Volleyball updates and features.</p>
+
+                </a>
+
+
+                <a href="boxing.html" class="sport-card">
+
+                    <span class="logo">🥊</span>
+
+                    <h3>BOXING</h3>
+
+                    <p>Filipino boxing athletes.</p>
+
+                </a>
+
+
+                <a href="football.html" class="sport-card">
+
+                    <span class="logo">⚽</span>
+
+                    <h3>FOOTBALL</h3>
+
+                    <p>Philippine football stories.</p>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT / MEET THE AUTHORS -->
+
+        <section class="about" id="about">
+
+            <h2>MEET THE AUTHORS</h2>
+
+            <p class="about-description">
+                We are the students behind SPORTS PH, bringing you
+                the latest news, stories, and achievements in Philippine sports.
+                Our goal is to celebrate Filipino athletes and share
+                our passion for sports with everyone.
+            </p>
+
+            <div class="author-container">
+
+                <!-- AUTHOR 1 -->
+
+                <div class="author-card">
+
+                    <img src="img/member1.webp"
+                         alt="Author 1">
+
+                    <h3>MANEJA, ORRHIN SIMONE L.</h3>
+
+                    <p>Website Author</p>
+
+                </div>
+
+
+                <!-- AUTHOR 2 -->
+
+                <div class="author-card">
+
+                    <img src="img/member2.webp"
+                         alt="Author 2">
+
+                    <h3>TABOADA, DAVY JOYCE P.</h3>
+
+                    <p>Website Author</p>
+
+                </div>
+
+
+                <!-- AUTHOR 3 -->
+
+                <div class="author-card">
+
+                    <img src="img/member3.webp"
+                         alt="Author 3">
+
+                    <h3>DEVILLERES, ANGEL MAE O.</h3>
+
+                    <p>Website Author</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>SPORTS PH</h2>
+
+        <p>THE PHILIPPINE SPORTS JOURNAL</p>
+
+        <p>Celebrating the passion and stories of Philippine sports.</p>
+
+        <p>© 2026 SPORTS PH. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- SIMPLE JAVASCRIPT FOR SEARCH -->
+
+    <script>
+
+        function searchSport() {
+
+            var input = document.getElementById("searchInput").value.toLowerCase();
+
+            var cards = document.getElementsByClassName("sport-card");
+
+            var found = 0;
+
+            for (var i = 0; i < cards.length; i++) {
+
+                var name = cards[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
+
+                if (name.includes(input)) {
+
+                    cards[i].style.display = "block";
+                    found++;
+
+                } else {
+
+                    cards[i].style.display = "none";
+
+                }
+
+            }
+
+            document.getElementById("message").innerText =
+                found == 0 ? "No sports found." : "";
+
+        }
+
+
+        function showAll() {
+
+            var cards = document.getElementsByClassName("sport-card");
+
+            for (var i = 0; i < cards.length; i++) {
+
+                cards[i].style.display = "block";
+
+            }
+
+            document.getElementById("searchInput").value = "";
+            document.getElementById("message").innerText = "";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
